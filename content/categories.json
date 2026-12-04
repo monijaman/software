@@ -30,7 +30,7 @@
     "slug": "software-architecture",
     "title": "Software Architecture",
     "tagline": "Shape systems that last",
-    "description": "Layered, MVC/MVVM, Clean Architecture, Hexagonal (Ports & Adapters), Onion, Domain-Driven Design, event-driven, microkernel, serverless, vertical slices and the modular monolith, plus how to choose between them.",
+    "description": "Layered, MVC/MVVM, Clean Architecture, Hexagonal (Ports & Adapters), Onion, Domain-Driven Design, event-driven, microkernel, serverless, vertical slices and the modular monolith, CQRS, cell-based and other styles, plus spec-driven development, AIDLC and agent-driven architecture, and how to choose between them.",
     "icon": "🏛️",
     "color": "#ea580c",
     "cover": "/img/covers/software-architecture.svg"

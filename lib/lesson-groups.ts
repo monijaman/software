@@ -47,8 +47,9 @@ const groupedCategories: Record<string, readonly GroupDefinition[]> = {
   ],
   "software-architecture": [
     { title: "Beginner Foundations", description: "Start with the core vocabulary, common application structure, and C4 diagrams for explaining a system.", positions: [1, 2, 14] },
-    { title: "Intermediate Architecture Patterns", description: "Compare boundaries, domain modelling, communication styles and practical trade-offs.", positions: [3, 4, 5, 6, 7, 9, 10, 11, 12, 13] },
+    { title: "Intermediate Architecture Patterns", description: "Compare boundaries, domain modelling, communication styles and practical trade-offs.", positions: [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 18] },
     { title: "Advanced Domain Design", description: "Apply tactical DDD patterns to model complex business rules safely.", positions: [8] },
+    { title: "AI-Era Architecture & Process", description: "Spec-driven development, the AI-Driven Development Life Cycle (AIDLC), and agent-driven architecture with patterns, guardrails and worked examples.", positions: [15, 16, 17] },
   ],
 };
 
