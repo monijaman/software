@@ -10,9 +10,13 @@ type GroupDefinition = { title: string; description: string; positions: readonly
 
 const groupedCategories: Record<string, readonly GroupDefinition[]> = {
   ai: [
-    { title: "Start Here: AI Foundations", description: "What AI is, what to learn and in what order, and the Python and math you need, with runnable examples.", positions: [11, 1, 12, 13] },
-    { title: "Core Concepts", description: "Machine learning, data and training, neural networks, transformers and LLMs, prompting, RAG, agents, evaluation and production.", positions: [2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15] },
-    { title: "24-Week Plan: Software Architect to AI Architect", description: "A week-by-week plan with daily tasks, weekend builds and checklists: classic ML, deep learning, LLM engineering, RAG, agents, evals, security, fine-tuning and production.", positions: [16, 17, 18, 19, 20, 21, 22, 23] },
+    { title: "Start Here", description: "The 15 topics, the recommended stack and a six-month schedule.", positions: [1] },
+    { title: "LLM Foundations", description: "Tokens, context windows and transformers; prompt and context engineering; calling OpenAI, Claude and Gemini reliably.", positions: [2, 3, 4] },
+    { title: "Knowledge: RAG and Vector Search", description: "Document processing, chunking, retrieval and reranking, then semantic and hybrid search on PostgreSQL with pgvector.", positions: [5, 6] },
+    { title: "Agents, MCP and Multi-Agent Systems", description: "Agent architecture, the OpenAI Agents SDK and LangGraph, MCP servers and clients, and orchestrating multiple agents.", positions: [7, 8, 9, 10] },
+    { title: "Trust: Evaluation, Security and LLMOps", description: "Hallucination and RAG evaluation, prompt injection and authorization, tracing, monitoring and cost with Langfuse.", positions: [11, 12, 13] },
+    { title: "Scale: Infrastructure, System Design and Coding Agents", description: "Serving open models with vLLM, scalable AI architecture, and autonomous development with Claude Code and Codex.", positions: [14, 15, 16] },
+    { title: "Capstone and Career", description: "A portfolio project that combines every topic, plus the AI Engineer to AI Solutions Architect career guide.", positions: [17] },
   ],
   career: [
     { title: "Start Here: Plan Your Search", description: "Pick a clear target role, then build a resume, LinkedIn profile and portfolio that match it.", positions: [1, 2, 3, 4] },

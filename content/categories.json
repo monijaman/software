@@ -119,8 +119,8 @@
   {
     "slug": "ai",
     "title": "AI & Machine Learning",
-    "tagline": "Understand models and build useful AI systems",
-    "description": "A practical path through AI foundations, machine learning, data preparation, neural networks, transformers and LLMs, prompt design, embeddings and RAG, tool-using agents, evaluation, safety, and production operations. Start with the roadmap, then follow the lessons in order or jump to the skills your project needs. Experienced engineers can follow the 24-week Software Architect to AI Architect plan, with daily tasks, weekend builds and a production capstone.",
+    "tagline": "From LLM fundamentals to production AI systems",
+    "description": "A complete path to becoming an AI developer in six months: LLM fundamentals, prompt and context engineering, LLM API engineering, RAG, vector databases with pgvector, AI agents, agent frameworks (OpenAI Agents SDK and LangGraph), MCP, multi-agent systems, evaluation, security, LLMOps, AI infrastructure with vLLM, AI system design and AI coding agents. Every lesson has runnable Python, diagrams, a hands-on lab, common mistakes and interview questions, and the path ends with a capstone project and an AI Solutions Architect career guide.",
     "icon": "✳️",
     "color": "#16a34a",
     "cover": "/img/covers/ai.svg"
