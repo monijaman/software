@@ -1,7 +1,7 @@
 ---
 title: "AI Coding Agents"
 summary: "Use Claude Code, Codex CLI and similar agents as a disciplined engineering tool: set up AGENTS.md, skills, hooks and MCP, write specs agents can execute, give them verification, and review their output without trusting it blindly."
-level: Intermediate-Advanced
+level: Advanced
 tags: [ai, coding-agents, claude-code, codex, mcp, agents.md, spec-driven-development]
 ---
 

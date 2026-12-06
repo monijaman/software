@@ -1,7 +1,7 @@
 ---
 title: "AI Evaluation"
 summary: "Build golden datasets, choose the right metrics, calibrate LLM judges, evaluate RAG and agents with Ragas and Promptfoo, and wire everything into CI gates and online monitoring."
-level: Intermediate-Advanced
+level: Advanced
 tags: [ai, evaluation, evals, rag, ragas, promptfoo, llm-as-judge, testing]
 ---
 
