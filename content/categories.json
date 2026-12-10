@@ -129,7 +129,7 @@
     "slug": "programming-languages",
     "title": "Programming Languages",
     "tagline": "Write code with the right tools and mental models",
-    "description": "JavaScript fundamentals and async code, TypeScript in practice, Node.js with Express and NestJS, Python with FastAPI and Django, Go with goroutines and Gin, and Rust ownership, traits and concurrency, plus how to choose a language.",
+    "description": "JavaScript fundamentals and async code, TypeScript in practice, Node.js with Express and NestJS, Python in depth (data model, decorators, asyncio, tooling) with FastAPI and a full Django track (ORM, views, admin, DRF, production), Go with goroutines and Gin, and Rust ownership, traits and concurrency, plus how to choose a language.",
     "icon": "⌨️",
     "color": "#0891b2",
     "cover": "/img/covers/programming-languages.svg"
