@@ -52,9 +52,18 @@ const groupedCategories: Record<string, readonly GroupDefinition[]> = {
   "programming-languages": [
     { title: "Start Here", description: "How to choose a programming language for the job.", positions: [1] },
     { title: "JavaScript, TypeScript & Node.js", description: "Language fundamentals, async code, TypeScript in practice, and servers with Express and NestJS.", positions: [2, 3, 4, 5, 6] },
-    { title: "Python & Django", description: "All Python in one place: fundamentals, the data model, decorators and generators, asyncio, tooling and testing, then web APIs with FastAPI and a full Django track (ORM, views, admin, DRF, production).", positions: [7, 14, 15, 16, 17, 8, 18, 19, 20, 21, 22, 23] },
+    { title: "Python", description: "Fundamentals first, then the data model, decorators and generators, concurrency with asyncio, and professional tooling and testing.", positions: [7, 14, 15, 16, 17] },
+    { title: "FastAPI", description: "A full FastAPI track: the FastAPI and Django overview, Pydantic and request handling, SQLAlchemy with Alembic, OAuth2 and JWT security, background tasks, WebSockets and streaming, then testing and deployment.", positions: [8, 30, 31, 32, 33, 34] },
+    { title: "Django", description: "A full Django track: project structure, the ORM, views and forms, admin and auth, REST APIs with DRF, and production deployment.", positions: [18, 19, 20, 21, 22, 23] },
     { title: "Go", description: "Go fundamentals, goroutines and channels, and web services with Gin.", positions: [9, 10, 11] },
-    { title: "Rust", description: "Ownership and borrowing, then types, errors and concurrency.", positions: [12, 13] },
+    { title: "Rust", description: "Ownership and borrowing, then types and traits, error handling, collections and iterators, smart pointers and concurrency, async web services with Axum, and project practices like testing, workspaces and clippy.", positions: [12, 13, 24, 25, 26, 27, 28, 29] },
+  ],
+  sql: [
+    { title: "Beginner: Your First Queries", description: "Tables, SELECT and WHERE, creating and changing data, joins, grouping, aggregates and subqueries.", positions: [1, 2, 3, 4] },
+    { title: "Intermediate: Expressive SQL", description: "CTEs and window functions, dates, strings, CASE and JSON, with solutions to classic problems.", positions: [5, 6, 7] },
+    { title: "Advanced: Performance and Concurrency", description: "Indexes and EXPLAIN, transactions and isolation levels, and every kind of database lock, deadlock and safe migration.", positions: [8, 9, 10] },
+    { title: "Security", description: "SQL injection, roles, privileges and row-level security, encryption, auditing and backups.", positions: [11, 12, 13] },
+    { title: "Reference", description: "Dialect differences between PostgreSQL, MySQL, SQL Server and SQLite, best practices and a final self-test.", positions: [14] },
   ],
   "software-architecture": [
     { title: "Beginner Foundations", description: "Start with the core vocabulary, common application structure, and C4 diagrams for explaining a system.", positions: [1, 2, 14] },

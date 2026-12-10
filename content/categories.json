@@ -129,7 +129,7 @@
     "slug": "programming-languages",
     "title": "Programming Languages",
     "tagline": "Write code with the right tools and mental models",
-    "description": "JavaScript fundamentals and async code, TypeScript in practice, Node.js with Express and NestJS, Python in depth (data model, decorators, asyncio, tooling) with FastAPI and a full Django track (ORM, views, admin, DRF, production), Go with goroutines and Gin, and Rust ownership, traits and concurrency, plus how to choose a language.",
+    "description": "JavaScript fundamentals and async code, TypeScript in practice, Node.js with Express and NestJS, Python in depth (data model, decorators, asyncio, tooling), a full FastAPI track and a full Django track, Go with goroutines and Gin, and Rust in depth (ownership, traits, errors, collections, concurrency, Tokio and Axum, testing), plus how to choose a language.",
     "icon": "⌨️",
     "color": "#0891b2",
     "cover": "/img/covers/programming-languages.svg"
@@ -151,6 +151,15 @@
     "icon": "🗃️",
     "color": "#0f766e",
     "cover": "/img/covers/databases.svg"
+  },
+  {
+    "slug": "sql",
+    "title": "SQL Queries, Locking & Security",
+    "tagline": "From your first SELECT to production-safe SQL",
+    "description": "Learn SQL from beginner to advanced with one shop schema: SELECT, joins, grouping, subqueries, CTEs and window functions, query recipes, indexes and EXPLAIN, transactions and isolation levels, every kind of database lock and deadlock, SQL injection, roles, row-level security, encryption and auditing.",
+    "icon": "🔐",
+    "color": "#4f46e5",
+    "cover": "/img/covers/sql.svg"
   },
   {
     "slug": "career",
