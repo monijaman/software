@@ -49,6 +49,13 @@ const groupedCategories: Record<string, readonly GroupDefinition[]> = {
     { title: "Operating Platform Services", description: "Running Kafka in production: clusters, tuning, security, monitoring, topics as code and upgrades.", positions: [17] },
     { title: "Troubleshooting & Interview Prep", description: "A step-by-step playbook for production problems and common DevOps interview questions.", positions: [13] },
   ],
+  "programming-languages": [
+    { title: "Start Here", description: "How to choose a programming language for the job.", positions: [1] },
+    { title: "JavaScript, TypeScript & Node.js", description: "Language fundamentals, async code, TypeScript in practice, and servers with Express and NestJS.", positions: [2, 3, 4, 5, 6] },
+    { title: "Python & Django", description: "All Python in one place: fundamentals, the data model, decorators and generators, asyncio, tooling and testing, then web APIs with FastAPI and a full Django track (ORM, views, admin, DRF, production).", positions: [7, 14, 15, 16, 17, 8, 18, 19, 20, 21, 22, 23] },
+    { title: "Go", description: "Go fundamentals, goroutines and channels, and web services with Gin.", positions: [9, 10, 11] },
+    { title: "Rust", description: "Ownership and borrowing, then types, errors and concurrency.", positions: [12, 13] },
+  ],
   "software-architecture": [
     { title: "Beginner Foundations", description: "Start with the core vocabulary, common application structure, and C4 diagrams for explaining a system.", positions: [1, 2, 14] },
     { title: "Intermediate Architecture Patterns", description: "Compare boundaries, domain modelling, communication styles and practical trade-offs.", positions: [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 18, 25] },
