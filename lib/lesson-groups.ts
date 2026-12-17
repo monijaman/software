@@ -16,6 +16,12 @@ const groupedCategories: Record<string, readonly GroupDefinition[]> = {
     { title: "Architecture and Operations", description: "Use measurable outcomes to choose boundaries, analytical pipelines and safe releases.", positions: [19, 29, 30] },
     { title: "STAR Case Studies", description: "Follow a user scenario from requirements through normal requests, failures, recovery and validation.", positions: [4, 5, 13, 14, 15, 16, 17, 18, 20, 21, 22, 31, 32, 41] },
   ],
+  "system-design-problems": [
+    { title: "Start Here", description: "The full map of twenty prompts, which are covered in L6, and one answer structure for all of them.", positions: [1] },
+    { title: "Product Systems", description: "Collaboration-product designs where data modelling, permissions and multi-tenancy are the hard parts.", positions: [2, 3, 5, 8] },
+    { title: "Platform and Infrastructure", description: "Shared services every product depends on: gateways, identity, rate limits, messaging, scheduling and analytics.", positions: [4, 7, 9, 10, 11, 6] },
+    { title: "Low-Level Design and Data Modelling", description: "Object-oriented and schema design rounds: clean classes, correct invariants and constraints the database enforces.", positions: [12, 13, 14] },
+  ],
   aws: [
     { title: "AWS Foundations", description: "Core services every developer uses to build, deploy and secure applications.", positions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
     { title: "Advanced AWS", description: "Policy evaluation, hybrid networking, data modeling, governance, resilience, containers at scale and cost.", positions: [17, 18, 19, 20, 21, 22, 23, 24] },

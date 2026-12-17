@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="740" height="330" fill="#ffffff"/>
+  <text x="370" y="28" text-anchor="middle" font-size="16" font-weight="800" fill="#064e3b">A 1,000-user load test: ramp, hold, observe</text>
+
+  <!-- axes -->
+  <line x1="70" y1="250" x2="700" y2="250" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="70" y1="250" x2="70" y2="60" stroke="#94a3b8" stroke-width="2"/>
+  <text x="385" y="272" text-anchor="middle" font-size="12" fill="#475569">time →</text>
+  <text x="30" y="155" text-anchor="middle" font-size="12" fill="#475569" transform="rotate(-90 30 155)">virtual users</text>
+  <text x="62" y="84" text-anchor="end" font-size="11" fill="#475569">1,000</text>
+  <text x="62" y="234" text-anchor="end" font-size="11" fill="#475569">100</text>
+  <line x1="70" y1="80" x2="700" y2="80" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+
+  <!-- stage shading -->
+  <rect x="70" y="60" width="100" height="190" fill="#f0fdf4"/>
+  <rect x="170" y="60" width="160" height="190" fill="#ecfdf5"/>
+  <rect x="330" y="60" width="270" height="190" fill="#d1fae5"/>
+  <rect x="600" y="60" width="100" height="190" fill="#f0fdf4"/>
+
+  <!-- load curve -->
+  <path d="M70 250 L170 230 L330 80 L600 80 L700 250" fill="none" stroke="#10b981" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- stage labels -->
+  <g font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">
+    <text x="120" y="212">warm up</text>
+    <text x="250" y="212">ramp to 1,000</text>
+    <text x="465" y="110">hold 10–30 min</text>
+    <text x="650" y="212">ramp down</text>
+  </g>
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="120" y="228">caches, pools</text>
+    <text x="250" y="228">where does it bend?</text>
+    <text x="465" y="126">is it stable?</text>
+    <text x="650" y="228">does it recover?</text>
+  </g>
+
+  <!-- watch boxes -->
+  <g transform="translate(70 288)">
+    <rect width="195" height="32" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="97" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">📈 p95 / p99 latency</text>
+  </g>
+  <g transform="translate(275 288)">
+    <rect width="190" height="32" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="95" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">⚠️ error rate &lt; 1%</text>
+  </g>
+  <g transform="translate(475 288)">
+    <rect width="225" height="32" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="112" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">🖥️ CPU · memory · DB pool</text>
+  </g>
+</svg>

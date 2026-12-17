@@ -490,6 +490,131 @@ var u *User
 fmt.Println(u.Name) // 💥 panic: invalid memory address or nil pointer dereference
 ```
 
+## `make()` vs `new()` ⭐
+
+Go has two built-in functions that sound like they do the same thing. They don't.
+
+| | `new(T)` | `make(T, args)` |
+| --- | --- | --- |
+| Works with | **Any** type (`int`, struct, slice…) | **Only** slices, maps and channels |
+| Returns | A **pointer**: `*T` | The value itself: `T` (not a pointer) |
+| Memory is | Zeroed (the zero value of `T`) | **Initialised** and ready to use |
+| Typical use | Rare: `&T{}` is usually nicer | Very common: every map, channel and pre-sized slice |
+
+> 🏠 `new` gives you the **address of an empty plot of land**. `make` **builds the house** (the internal structure) so you can move in and use it immediately.
+
+### `new(T)`: allocate a zero value, get a pointer
+
+```go
+p := new(int)      // p is *int, pointing at an int set to 0
+*p = 42
+fmt.Println(*p)    // 42
+
+u := new(User)     // u is *User; all fields are zero values ("", 0, nil...)
+u.Name = "Ana"
+```
+
+`new(User)` is exactly the same as `&User{}`. Most Go code uses `&User{...}` because it lets you set fields at the same time:
+
+```go
+u := &User{Name: "Ana", Age: 30} // preferred: allocate AND fill in one step
+```
+
+Where `new` is genuinely handy is a pointer to a basic type, for example optional fields in a JSON struct:
+
+```go
+type UpdateUser struct {
+	Name *string `json:"name,omitempty"` // nil = "not sent", "" = "set to empty"
+	Age  *int    `json:"age,omitempty"`
+}
+
+age := new(int)
+*age = 31
+req := UpdateUser{Age: age}
+```
+
+Since **Go 1.26**, `new` also accepts an initial value, which removes the extra line:
+
+```go
+req := UpdateUser{Age: new(31)} // *int pointing at 31
+```
+
+### `make(T, ...)`: build a slice, map or channel ready to use
+
+Slices, maps and channels are small headers that point at a hidden internal structure (a backing array, a hash table, a channel queue). Their zero value is `nil`, with no internal structure behind it. `make` creates that structure.
+
+```go
+// Slice: make([]T, length, capacity)
+s := make([]int, 3)        // [0 0 0]: len 3, cap 3
+s2 := make([]int, 0, 100)  // []: len 0, cap 100, room for 100 appends without reallocating
+
+// Map: make(map[K]V, optional size hint)
+m := make(map[string]int)       // empty map, ready for writes
+big := make(map[string]int, 10000) // hint: avoids repeated growth when you know the size
+
+// Channel: make(chan T, optional buffer size)
+jobs := make(chan Job)        // unbuffered: sender waits for a receiver
+results := make(chan int, 10) // buffered: holds up to 10 values before blocking
+```
+
+### Why `new` is the wrong tool for maps, slices and channels
+
+```go
+m := new(map[string]int) // m is *map[string]int, pointing at a NIL map
+(*m)["a"] = 1            // 💥 panic: assignment to entry in nil map
+
+m2 := make(map[string]int) // the real hash table exists
+m2["a"] = 1                 // ✅
+```
+
+`new` only zeroes memory, and the zero value of a map is `nil`. You end up with a pointer to nothing useful.
+
+### nil vs empty: what you get without `make`
+
+| Declaration | Value | Read | Write / append / send |
+| --- | --- | --- | --- |
+| `var s []int` | `nil` slice | `len(s) == 0`, `range` works | `append` works ✅ (allocates for you) |
+| `var m map[string]int` | `nil` map | `m["x"]` returns `0` | `m["x"] = 1` **panics** 💥 |
+| `var ch chan int` | `nil` channel | receive **blocks forever** | send **blocks forever** |
+
+So for slices `make` is optional (a `nil` slice plus `append` is fine), but for **maps and channels** you must use `make` (or a map literal `map[string]int{}`) before using them.
+
+> 💡 One visible difference between a `nil` slice and an empty one: `json.Marshal` turns a `nil` slice into `null` and `make([]int, 0)` into `[]`. If your API must always return `[]`, initialise it.
+
+### The classic `make` mistake: length vs capacity
+
+```go
+ids := make([]int, 5)    // already contains 5 zeros!
+for i := 1; i <= 3; i++ {
+	ids = append(ids, i)
+}
+fmt.Println(ids) // [0 0 0 0 0 1 2 3]: probably not what you wanted
+```
+
+Pick one style:
+
+```go
+// A) Fixed length, assign by index
+ids := make([]int, 3)
+for i := range ids {
+	ids[i] = i + 1
+}
+
+// B) Length 0, capacity as a hint, then append
+ids := make([]int, 0, 3)
+for i := 1; i <= 3; i++ {
+	ids = append(ids, i)
+}
+```
+
+### Does `new` put things on the heap?
+
+No, not necessarily. Unlike C++ or Java, `new` in Go says nothing about **where** memory lives. The compiler's **escape analysis** decides: if the value doesn't outlive the function, it can stay on the stack, even if you used `new` or `&T{}`. You can see the decisions with `go build -gcflags=-m`.
+
+### Interview answer
+
+> "`new(T)` works for any type, allocates a zero value and returns a pointer `*T`. `make` only works for slices, maps and channels and returns the initialised value itself, not a pointer, because those types need internal structures (a backing array, a hash table, a channel buffer) built before use. `new(map[string]int)` gives a pointer to a nil map, which panics on write. In practice I use `make` for maps, channels and pre-sized slices, and `&T{...}` instead of `new` for structs. Neither one decides stack vs heap; escape analysis does."
+
 ## Methods and receivers
 
 A **method** is a function attached to a type. The **receiver** is written in parentheses before the method name; it's Go's version of `this` or `self`.
@@ -883,6 +1008,9 @@ go test -race ./...           # detect data races (see the next lesson)
 | --- | --- | --- |
 | `append(s, x)` without assigning | The new item seems to vanish | `s = append(s, x)` |
 | Writing to a `nil` map | Panic | `make(map[K]V)` first |
+| `new(map[K]V)` to create a map | Pointer to a `nil` map; panics on write | `make(map[K]V)` |
+| `make([]T, n)` then `append` | `n` zeros at the front, then your items | `make([]T, 0, n)` + `append`, or assign by index |
+| Using a channel declared with `var ch chan T` | Send and receive block forever | `make(chan T)` |
 | Calling a method on a `nil` pointer | Panic: nil pointer dereference | Check for `nil`; return errors instead of nil values |
 | Ignoring errors with `_` | Silent failures | Handle or return every error |
 | Comparing errors with `==` | Breaks once errors are wrapped | `errors.Is` / `errors.As` |
@@ -897,6 +1025,7 @@ go test -race ./...           # detect data races (see the next lesson)
 - A **slice** is a header (pointer, len, cap) onto an array: reassign `append`, and remember sub-slices share memory.
 - **Maps** need `make` before writing; use comma-ok to detect missing keys.
 - **Pointers** (`&x`, `*p`) let functions change the original; **pointer receivers** let methods do the same.
+- **`new(T)`** returns a `*T` to a zero value (any type); **`make`** builds a ready-to-use slice, map or channel and returns the value itself.
 - **Interfaces** are satisfied implicitly; keep them small and define them where they're used.
 - **Errors are values:** check them immediately, wrap with `%w`, inspect with `errors.Is`/`errors.As`; `defer` for cleanup, `panic` only for bugs.
 - **Generics** for containers and helpers; interfaces for behavior; table-driven tests for everything.
