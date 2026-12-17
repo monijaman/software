@@ -30,7 +30,7 @@
     "slug": "software-architecture",
     "title": "Software Architecture",
     "tagline": "Shape systems that last",
-    "description": "Layered, MVC/MVVM, Clean Architecture, Hexagonal (Ports & Adapters), Onion, Domain-Driven Design, event-driven, microkernel, serverless, vertical slices and the modular monolith, plus how to choose between them.",
+    "description": "Layered, MVC/MVVM, Clean Architecture, Hexagonal (Ports & Adapters), Onion, Domain-Driven Design, event-driven, microkernel, serverless, vertical slices and the modular monolith, CQRS, cell-based and other styles, multi-tenancy, strangler-fig migration, actors, data architectures, local-first and edge, BFF and service mesh, plus spec-driven development, AIDLC and agent-driven architecture, and how to choose between them.",
     "icon": "🏛️",
     "color": "#ea580c",
     "cover": "/img/covers/software-architecture.svg"
@@ -48,7 +48,7 @@
     "slug": "backend",
     "title": "Backend Engineering",
     "tagline": "Servers, data and scale",
-    "description": "How requests travel, API design (REST, GraphQL, gRPC), SQL vs NoSQL, concurrency, transactions, caching with Redis, queues, webhooks, resilience, authentication, scaling, load testing, Docker and backend languages.",
+    "description": "How requests travel, API design (REST, GraphQL, gRPC), SQL vs NoSQL, concurrency, transactions, caching with Redis, queues, Kafka for event-driven services (outbox, idempotent consumers, retries and dead-letter topics), webhooks, resilience, authentication, scaling, load testing, Docker and backend languages.",
     "icon": "🖥️",
     "color": "#10b981",
     "cover": "/img/covers/backend.svg"
@@ -84,7 +84,7 @@
     "slug": "linux-devops",
     "title": "Linux & DevOps Deployment",
     "tagline": "From your laptop to a live server, safely",
-    "description": "The Linux command line, users and permissions, processes and systemd, SSH and firewalls, Bash scripting and cron, Nginx with HTTPS, deploying a Node.js app to a VPS, CI/CD with GitHub Actions, Docker in production, zero-downtime releases and rollbacks, monitoring, logs and backups, and a troubleshooting playbook with interview questions.",
+    "description": "The Linux command line, users and permissions, processes and systemd, SSH and firewalls, Bash scripting and cron, Nginx with HTTPS, deploying a Node.js app to a VPS, CI/CD with GitHub Actions, Docker in production, zero-downtime releases and rollbacks, monitoring, logs and backups, and a troubleshooting playbook with interview questions. Then CI/CD fundamentals and pipeline design, Jenkins from install to production pipelines, and running Kafka in production from the operations side.",
     "icon": "🐧",
     "color": "#ca8a04",
     "cover": "/img/covers/linux-devops.svg"
@@ -119,8 +119,8 @@
   {
     "slug": "ai",
     "title": "AI & Machine Learning",
-    "tagline": "Understand models and build useful AI systems",
-    "description": "A practical path through AI foundations, machine learning, data preparation, neural networks, transformers and LLMs, prompt design, embeddings and RAG, tool-using agents, evaluation, safety, and production operations. Start with the roadmap, then follow the lessons in order or jump to the skills your project needs.",
+    "tagline": "From LLM fundamentals to production AI systems",
+    "description": "A complete path to becoming an AI developer in six months: LLM fundamentals, prompt and context engineering, LLM API engineering, RAG, vector databases with pgvector, AI agents, agent frameworks (OpenAI Agents SDK and LangGraph), MCP, multi-agent systems, evaluation, security, LLMOps, AI infrastructure with vLLM, AI system design and AI coding agents. Every lesson has runnable Python, diagrams, a hands-on lab, common mistakes and interview questions, and the path ends with a capstone project and an AI Solutions Architect career guide.",
     "icon": "✳️",
     "color": "#16a34a",
     "cover": "/img/covers/ai.svg"
@@ -129,7 +129,7 @@
     "slug": "programming-languages",
     "title": "Programming Languages",
     "tagline": "Write code with the right tools and mental models",
-    "description": "JavaScript fundamentals and async code, TypeScript in practice, Node.js with Express and NestJS, Python with FastAPI and Django, Go with goroutines and Gin, and Rust ownership, traits and concurrency, plus how to choose a language.",
+    "description": "JavaScript fundamentals and async code, TypeScript in practice, Node.js with Express and NestJS, Python in depth (data model, decorators, asyncio, tooling), a full FastAPI track and a full Django track, Go with goroutines and Gin, and Rust in depth (ownership, traits, errors, collections, concurrency, Tokio and Axum, testing), plus how to choose a language.",
     "icon": "⌨️",
     "color": "#0891b2",
     "cover": "/img/covers/programming-languages.svg"
@@ -160,5 +160,23 @@
     "icon": "🗃️",
     "color": "#0f766e",
     "cover": "/img/covers/databases.svg"
+  },
+  {
+    "slug": "sql",
+    "title": "SQL Queries, Locking & Security",
+    "tagline": "From your first SELECT to production-safe SQL",
+    "description": "Learn SQL from beginner to advanced with one shop schema: SELECT, joins, grouping, subqueries, CTEs and window functions, query recipes, indexes and EXPLAIN, transactions and isolation levels, every kind of database lock and deadlock, SQL injection, roles, row-level security, encryption and auditing.",
+    "icon": "🔐",
+    "color": "#4f46e5",
+    "cover": "/img/covers/sql.svg"
+  },
+  {
+    "slug": "career",
+    "title": "Job Preparation",
+    "tagline": "From job plan to signed offer",
+    "description": "A step-by-step path to your next developer job: plan your target role, build a resume that passes ATS, turn LinkedIn into an interview-call machine, find jobs on the best sites, use referrals and cold outreach, pick certifications that matter, prepare for coding, system design and behavioral rounds, ask smart questions, negotiate your offer, and start strong in your first 90 days.",
+    "icon": "💼",
+    "color": "#be123c",
+    "cover": "/img/covers/career.svg"
   }
 ]

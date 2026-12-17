@@ -2,7 +2,7 @@
 
 A Next.js + SQLite learning site with easy, picture-first lessons on software engineering, built from the notes in `../Theoretical`.
 
-- **166 lessons** in 13 topics, each with diagrams, real-life analogies, code examples and key takeaways
+- **287 lessons** in 18 topics, each with diagrams, real-life analogies, code examples and key takeaways
 - **Library** of all 178 original notes from `../Theoretical`, sorted into the same topics
 - **Full-text search** (SQLite FTS5) across lessons and notes
 - Home page index with live filtering, level filters and per-browser progress tracking
@@ -99,6 +99,8 @@ Terraform is available at `/learn/terraform` with 16 lessons from beginner to ad
 AWS is available at `/learn/aws` with 24 detailed lessons. The path includes guided labs, a book-shop architecture, worked permission and networking investigations, deployment troubleshooting, transaction and idempotency examples, a recovery drill, and cost exercises. Advanced lessons link to AWS documentation for policy evaluation, endpoint configuration, database consistency, workflow guarantees, and workload identity. Source lessons are in `content/aws/`; run `npm run build` to seed the search index and generate the updated pages before restarting the service.
 
 ## Adding or editing a lesson
+
+Job Preparation is available at `/learn/career` with 12 lessons: job-search planning, ATS-friendly resumes, getting interview calls from LinkedIn, portfolio and GitHub, the best job sites (local, Bangladesh, remote and freelance), referrals and cold outreach, certifications, technical and behavioral interviews, questions to ask the interviewer, salary negotiation, and the first 90 days. Source lessons are in `content/career/`.
 
 AI & Machine Learning is available at `/learn/ai` with 15 lessons. The path covers an introduction and developer roadmap, machine learning, data preparation, neural networks, LLMs, prompting, RAG, agents, evaluation, and production, plus runnable Python math and training labs, real-world specialties, and a document-assistant capstone. Source lessons live in `content/ai/`; `npm run seed` or `npm run build` loads them into lesson pages and full-text search.
 

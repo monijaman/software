@@ -9,6 +9,21 @@ export interface LessonGroup {
 type GroupDefinition = { title: string; description: string; positions: readonly number[] };
 
 const groupedCategories: Record<string, readonly GroupDefinition[]> = {
+  ai: [
+    { title: "Start Here", description: "The 15 topics, the recommended stack and a six-month schedule.", positions: [1] },
+    { title: "LLM Foundations", description: "Tokens, context windows and transformers; prompt and context engineering; calling OpenAI, Claude and Gemini reliably.", positions: [2, 3, 4] },
+    { title: "Knowledge: RAG and Vector Search", description: "Document processing, chunking, retrieval and reranking, then semantic and hybrid search on PostgreSQL with pgvector.", positions: [5, 6] },
+    { title: "Agents, MCP and Multi-Agent Systems", description: "Agent architecture, the OpenAI Agents SDK and LangGraph, MCP servers and clients, and orchestrating multiple agents.", positions: [7, 8, 9, 10] },
+    { title: "Trust: Evaluation, Security and LLMOps", description: "Hallucination and RAG evaluation, prompt injection and authorization, tracing, monitoring and cost with Langfuse.", positions: [11, 12, 13] },
+    { title: "Scale: Infrastructure, System Design and Coding Agents", description: "Serving open models with vLLM, scalable AI architecture, and autonomous development with Claude Code and Codex.", positions: [14, 15, 16] },
+    { title: "Capstone and Career", description: "A portfolio project that combines every topic, plus the AI Engineer to AI Solutions Architect career guide.", positions: [17] },
+  ],
+  career: [
+    { title: "Start Here: Plan Your Search", description: "Pick a clear target role, then build a resume, LinkedIn profile and portfolio that match it.", positions: [1, 2, 3, 4] },
+    { title: "Finding Opportunities", description: "The best job sites, referrals and cold outreach, and certifications that help you get shortlisted.", positions: [5, 6, 7] },
+    { title: "Interview Preparation", description: "Technical rounds, behavioral answers with STAR, and smart questions to ask the interviewer.", positions: [8, 9, 10] },
+    { title: "Offer and Beyond", description: "Negotiate your offer, handle follow-ups and rejection, and start strong in your first 90 days.", positions: [11, 12] },
+  ],
   "system-design-l6": [
     { title: "Start Here: Learn the STAR Method", description: "Define the situation and task, explain your actions, then validate the result.", positions: [1, 12, 39] },
     { title: "Core Concepts Through Worked Scenarios", description: "Connect capacity, caching, networking and data choices to concrete user requirements.", positions: [7, 33, 8, 10, 11, 23, 24, 25, 26, 40, 38] },
@@ -32,10 +47,36 @@ const groupedCategories: Record<string, readonly GroupDefinition[]> = {
     { title: "Database Design & Performance", description: "Relations, normalization, transactions, indexes, query performance and scaling.", positions: [1, 2, 3, 4, 5, 6, 7] },
     { title: "Database Interview Prep", description: "Thirty DBMS interview questions with detailed answers and SQL practice.", positions: [8, 9, 10, 11, 12] },
   ],
+  "linux-devops": [
+    { title: "Start Here", description: "What DevOps means and the path from git push to a live server.", positions: [1] },
+    { title: "Linux Server Essentials", description: "The command line, users and permissions, processes and systemd, SSH, firewalls, Bash and cron.", positions: [2, 3, 4, 5, 6] },
+    { title: "Deploying to Production", description: "Nginx with HTTPS, a step-by-step VPS deploy, Docker in production, zero-downtime releases, monitoring and backups.", positions: [7, 8, 10, 11, 12] },
+    { title: "CI/CD Pipelines", description: "Pipeline design that works in any tool, GitHub Actions, and Jenkins from first Jenkinsfile to production deploys.", positions: [14, 9, 15, 16] },
+    { title: "Operating Platform Services", description: "Running Kafka in production: clusters, tuning, security, monitoring, topics as code and upgrades.", positions: [17] },
+    { title: "Troubleshooting & Interview Prep", description: "A step-by-step playbook for production problems and common DevOps interview questions.", positions: [13] },
+  ],
+  "programming-languages": [
+    { title: "Start Here", description: "How to choose a programming language for the job.", positions: [1] },
+    { title: "JavaScript, TypeScript & Node.js", description: "Language fundamentals, async code, TypeScript in practice, and servers with Express and NestJS.", positions: [2, 3, 4, 5, 6] },
+    { title: "Python", description: "Fundamentals first, then the data model, decorators and generators, concurrency with asyncio, and professional tooling and testing.", positions: [7, 14, 15, 16, 17] },
+    { title: "FastAPI", description: "A full FastAPI track: the FastAPI and Django overview, Pydantic and request handling, SQLAlchemy with Alembic, OAuth2 and JWT security, background tasks, WebSockets and streaming, then testing and deployment.", positions: [8, 30, 31, 32, 33, 34] },
+    { title: "Django", description: "A full Django track: project structure, the ORM, views and forms, admin and auth, REST APIs with DRF, and production deployment.", positions: [18, 19, 20, 21, 22, 23] },
+    { title: "Go", description: "Go fundamentals, goroutines and channels, and web services with Gin.", positions: [9, 10, 11] },
+    { title: "Rust", description: "Ownership and borrowing, then types and traits, error handling, collections and iterators, smart pointers and concurrency, async web services with Axum, and project practices like testing, workspaces and clippy.", positions: [12, 13, 24, 25, 26, 27, 28, 29] },
+  ],
+  sql: [
+    { title: "Beginner: Your First Queries", description: "Tables, SELECT and WHERE, creating and changing data, joins, grouping, aggregates and subqueries.", positions: [1, 2, 3, 4] },
+    { title: "Intermediate: Expressive SQL", description: "CTEs and window functions, dates, strings, CASE and JSON, with solutions to classic problems.", positions: [5, 6, 7] },
+    { title: "Advanced: Performance and Concurrency", description: "Indexes and EXPLAIN, transactions and isolation levels, and every kind of database lock, deadlock and safe migration.", positions: [8, 9, 10] },
+    { title: "Security", description: "SQL injection, roles, privileges and row-level security, encryption, auditing and backups.", positions: [11, 12, 13] },
+    { title: "Reference", description: "Dialect differences between PostgreSQL, MySQL, SQL Server and SQLite, best practices and a final self-test.", positions: [14] },
+  ],
   "software-architecture": [
     { title: "Beginner Foundations", description: "Start with the core vocabulary, common application structure, and C4 diagrams for explaining a system.", positions: [1, 2, 14] },
-    { title: "Intermediate Architecture Patterns", description: "Compare boundaries, domain modelling, communication styles and practical trade-offs.", positions: [3, 4, 5, 6, 7, 9, 10, 11, 12, 13] },
+    { title: "Intermediate Architecture Patterns", description: "Compare boundaries, domain modelling, communication styles and practical trade-offs.", positions: [3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 18, 25] },
     { title: "Advanced Domain Design", description: "Apply tactical DDD patterns to model complex business rules safely.", positions: [8] },
+    { title: "AI-Era Architecture & Process", description: "Spec-driven development, the AI-Driven Development Life Cycle (AIDLC), and agent-driven architecture with patterns, guardrails and worked examples.", positions: [15, 16, 17] },
+    { title: "Scale, Migration & Modern Styles", description: "Multi-tenant SaaS, strangler fig migrations, actors and reactive systems, data architectures, local-first and edge, and BFF with service mesh.", positions: [19, 20, 21, 22, 23, 24] },
   ],
 };
 
