@@ -2,7 +2,7 @@
 
 A Next.js + SQLite learning site with easy, picture-first lessons on software engineering, built from the notes in `../Theoretical`.
 
-- **287 lessons** in 18 topics, each with diagrams, real-life analogies, code examples and key takeaways
+- **357 lessons** in 21 topics, each with diagrams, real-life analogies, code examples and key takeaways
 - **Library** of all 178 original notes from `../Theoretical`, sorted into the same topics
 - **Full-text search** (SQLite FTS5) across lessons and notes
 - Home page index with live filtering, level filters and per-browser progress tracking
@@ -97,6 +97,8 @@ The folder-to-topic mapping for the library lives in `LIBRARY_RULES` in `scripts
 Terraform is available at `/learn/terraform` with 16 lessons from beginner to advanced. The path covers a cloud-free local lab, HCL, variables, AWS storage, dependencies, loops, modules, remote state, environments, imports, tests, secrets, CI/CD, recovery, and a production capstone. Source lessons are in `content/terraform/`; run `npm run seed` or the standard dev/build commands to load them into the site and search index.
 
 AWS is available at `/learn/aws` with 24 detailed lessons. The path includes guided labs, a book-shop architecture, worked permission and networking investigations, deployment troubleshooting, transaction and idempotency examples, a recovery drill, and cost exercises. Advanced lessons link to AWS documentation for policy evaluation, endpoint configuration, database consistency, workflow guarantees, and workload identity. Source lessons are in `content/aws/`; run `npm run build` to seed the search index and generate the updated pages before restarting the service.
+
+Coding Standards is available at `/learn/coding-standards` with 15 lessons: how to write code step by step, errors and security rules, mistakes AI makes and how to review its code, OOP and functional standards, language-specific mistakes with solutions (JavaScript, TypeScript and React, Python, Go, Rust, SQL), and enforcement with tools, CI and a master checklist. Source lessons are in `content/coding-standards/`.
 
 ## Adding or editing a lesson
 

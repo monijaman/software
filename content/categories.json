@@ -18,6 +18,15 @@
     "cover": "/img/covers/clean-code.svg"
   },
   {
+    "slug": "coding-standards",
+    "title": "Coding Standards",
+    "tagline": "Write code people can trust, with or without AI",
+    "description": "How to write code step by step, the rules that matter in any project, the mistakes AI makes and how to catch them, OOP and functional programming standards, language-specific mistakes with solutions for JavaScript, TypeScript, React, Python, Go, Rust and SQL, and how to enforce it all with tools, CI and code review.",
+    "icon": "📏",
+    "color": "#0d9488",
+    "cover": "/img/covers/coding-standards.svg"
+  },
+  {
     "slug": "design-patterns",
     "title": "Design Patterns",
     "tagline": "Proven answers to common problems",

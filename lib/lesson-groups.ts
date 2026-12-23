@@ -18,6 +18,13 @@ const groupedCategories: Record<string, readonly GroupDefinition[]> = {
     { title: "Scale: Infrastructure, System Design and Coding Agents", description: "Serving open models with vLLM, scalable AI architecture, and autonomous development with Claude Code and Codex.", positions: [14, 15, 16] },
     { title: "Capstone and Career", description: "A portfolio project that combines every topic, plus the AI Engineer to AI Solutions Architect career guide.", positions: [17] },
   ],
+  "coding-standards": [
+    { title: "Start Here: How to Write Code", description: "What a standard is, a step-by-step method for writing a function, and rules for errors, validation and security.", positions: [1, 2, 3] },
+    { title: "Coding With AI", description: "Sixteen mistakes AI makes and their fixes, then how to prompt, set rules and review AI-written code.", positions: [4, 5] },
+    { title: "OOP and Functional Programming", description: "Standards, common mistakes and solutions for each style, and how to choose or combine them.", positions: [6, 7, 8] },
+    { title: "Language-Specific Mistakes and Solutions", description: "Real pitfalls with fixes in JavaScript and Node.js, TypeScript and React, Python, Go, Rust and SQL.", positions: [9, 10, 11, 12, 13, 14] },
+    { title: "Put It Into Practice", description: "Formatters, linters, CI, code review and one master checklist for every change.", positions: [15] },
+  ],
   career: [
     { title: "Start Here: Plan Your Search", description: "Pick a clear target role, then build a resume, LinkedIn profile and portfolio that match it.", positions: [1, 2, 3, 4] },
     { title: "Finding Opportunities", description: "The best job sites, referrals and cold outreach, and certifications that help you get shortlisted.", positions: [5, 6, 7] },
